@@ -1,0 +1,92 @@
+﻿DIGITAL LEARNING PLATFORM FOR GOVERNMENT RURAL SCHOOLS
+PERSON 2 - AI SYSTEM INTEGRATION GUIDE
+1. CURRENT SUPPORT
+- Class 6 only.
+- English Medium and Kannada Medium.
+- Subjects: English, Kannada, Hindi, Mathematics, Science, Social Science.
+- Classes 7-10 are not yet available.
+2. DATABASE FILES
+ai_system/database/class6.index
+ai_system/database/class6_chunks.json
+Dataset: final_dataset/class6_ai_ready_v2.jsonl
+3. AVAILABLE AI FUNCTIONS
+TEXTBOOK SEARCH
+File: ai_system/search_engine.py
+Import:
+from ai_system.search_engine import search_textbook
+Function:
+search_textbook(question, subject, language, chapter="All Chapters", class_level=6, medium=None)
+TEXTBOOK QUESTION ANSWERING
+File: ai_system/answer_generator.py
+Import:
+from ai_system.answer_generator import generate_textbook_answer
+Function:
+generate_textbook_answer(question, subject, language, chapter="All Chapters", class_level=6, medium=None)
+VIRTUAL TEACHING ASSISTANT
+File: ai_system/learning_features.py
+Import:
+from ai_system.learning_features import ask_teaching_assistant
+Function:
+ask_teaching_assistant(question, subject, language, chapter="All Chapters", class_level=6, medium=None)
+CHAPTER NOTES
+generate_chapter_notes(subject, language, chapter, class_level=6, medium=None)
+PRACTICE QUESTIONS
+generate_practice_questions(subject, language, chapter, class_level=6, medium=None, question_count=10)
+QUESTION PAPER
+generate_question_paper(subject, language, chapter, class_level=6, medium=None, question_count=10, total_marks=25, difficulty="mixed")
+CLASSROOM ACTIVITIES
+generate_classroom_activities(subject, language, chapter, class_level=6, medium=None)
+4. HOW TO CONNECT
+Teacher selects:
+Class -> Medium -> Subject -> Chapter
+Example:
+Class: 6
+Medium: English Medium
+Subject: Science
+Chapter: Exploring Magnets
+For a teacher's question, the backend calls:
+generate_textbook_answer(
+    question="What are the properties of magnets?",
+    subject="Science",
+    language="English",
+    chapter="Exploring Magnets",
+    class_level=6,
+    medium="English Medium"
+)
+Use the actual selected values. Do not hardcode the example.
+IMPORTANT:
+- language means textbook content language.
+- medium means English Medium or Kannada Medium.
+- Use the exact chapter name from the dataset.
+5. GEMINI AND FALLBACK
+When Gemini is available:
+Textbook passages are retrieved and Gemini generates the requested answer or learning feature.
+When Gemini is unavailable:
+Local textbook search can still retrieve passages if the local model and database are available.
+The Q&A function can return textbook passages as fallback.
+Other learning features may return an unavailable message and source information rather than generated notes or questions.
+Gemini generation requires internet access.
+6. INTEGRATION NOTES
+- Run backend from the project root.
+- Keep the ai_system folder and database files.
+- Keep the Gemini API key in .env.
+- Never expose the API key in frontend code.
+- Backend should import and call the appropriate Python function.
+- Handle errors and empty search results.
+- Display textbook source pages wherever available.
+- Do not claim Classes 7-10 are supported.
+7. TESTING STATUS
+Completed:
+- Class 6 dataset and search database.
+- English textbook Q&A.
+- English chapter notes.
+- English practice questions.
+- English question paper.
+- English classroom activities.
+- Kannada textbook Q&A and retrieval.
+Pending:
+- Additional Kannada generation tests.
+- Hindi testing.
+- Review backup samples.
+- Final backend integration with Person 3.
+END OF GUIDE
