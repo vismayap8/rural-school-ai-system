@@ -1,0 +1,13 @@
+.env
+.venv/
+.venv_local/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+dist/
+.vite/
+
+.venv_backup/
+
+rural-learning/.env.txt

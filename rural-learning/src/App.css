@@ -1,0 +1,215 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f0f7ff;
+  color: #18324b;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.header {
+  background: #123b66;
+  color: white;
+  padding: 25px 15px;
+  text-align: center;
+}
+
+.header h1 {
+  margin: 0 0 10px;
+}
+
+.header p {
+  margin: 0;
+}
+
+.content {
+  max-width: 900px;
+  margin: auto;
+  padding: 25px 15px;
+  text-align: center;
+}
+
+.panel {
+  background: white;
+  padding: 22px;
+  margin: 20px 0;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #00000010;
+}
+
+button {
+  padding: 12px 18px;
+  margin: 6px;
+  border: 1px solid #087f8c;
+  border-radius: 8px;
+  background: white;
+  color: #123b66;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover,
+button.active,
+.class-card {
+  background: #087f8c;
+  color: white;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.class-card,
+.subject-card {
+  min-width: 130px;
+}
+
+.back {
+  display: block;
+  margin: 20px auto 0;
+}
+
+footer {
+  padding: 15px;
+  color: #526579;
+}
+
+@media (max-width: 600px) {
+  .header h1 {
+    font-size: 25px;
+  }
+
+  .panel {
+    padding: 15px;
+  }
+}
+/* AI result text wrapping fix */
+.lesson-content pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.lesson-content {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+/* Textbook-style AI output */
+.ai-result {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+
+.ai-result h3 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #234d35;
+}
+
+.ai-section {
+  margin-bottom: 22px;
+}
+
+.ai-section h4 {
+  color: #315f42;
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.ai-text {
+  font-size: 16px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #333;
+}
+/* ===== Classy Textbook AI Design ===== */
+
+.ai-result {
+  background: #fcfcf9;
+  padding: 24px;
+  border-radius: 14px;
+  margin-top: 24px;
+  border: 1px solid #e5e7df;
+  box-shadow: 0 4px 14px rgba(30, 50, 35, 0.06);
+}
+
+.ai-result h3 {
+  color: #243c2d;
+  font-size: 23px;
+  font-weight: 800;
+  text-align: center;
+  padding-bottom: 14px;
+  margin-bottom: 22px;
+  border-bottom: 2px solid #dce5d9;
+  letter-spacing: 0.3px;
+}
+
+.ai-section {
+  margin-bottom: 24px;
+  padding: 16px 18px;
+  background: #ffffff;
+  border-radius: 10px;
+  border-left: 4px solid #557b5c;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.035);
+}
+
+.ai-section h4 {
+  color: #294c35;
+  font-size: 19px;
+  font-weight: 800;
+  margin: 0 0 12px 0;
+  line-height: 1.5;
+}
+
+.ai-text {
+  color: #333c35;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+/* Clear, strong headings */
+.ai-result h3,
+.ai-section h4 {
+  font-weight: 800;
+}
+
+/* Comfortable reading on mobile */
+@media (max-width: 600px) {
+  .ai-result {
+    padding: 14px;
+  }
+
+  .ai-section {
+    padding: 14px;
+  }
+
+  .ai-section h4 {
+    font-size: 17px;
+  }
+
+  .ai-text {
+    font-size: 15px;
+    line-height: 1.85;
+  }
+}

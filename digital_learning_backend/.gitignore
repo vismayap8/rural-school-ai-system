@@ -1,0 +1,31 @@
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Python environments and caches
+.venv/
+.venv_local/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local databases and generated files
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.log
+*.tmp
+*.temp
+*.pem
+*.key
+credentials/
+secrets/
+tmp/
+temp/
+.cache/
